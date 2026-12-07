@@ -11,7 +11,7 @@ const COUNT = 3;
 // tolerate stray spaces, line breaks or quotes from pasting the secret
 const token = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
 if (token) {
-  const kind = token.startsWith('IG') ? 'Instagram user token' : token.startsWith('EAA') ? 'Facebook token (wrong type: generate it under API setup with Instagram login)' : 'unrecognised token type';
+  const kind = token.startsWith('IG') ? 'Instagram user token' : token.startsWith('EAA') ? 'Facebook login token' : 'unrecognised token type';
   console.log('Token check: starts with ' + token.slice(0, 4) + '..., ' + token.length + ' characters, ' + kind + '.');
 }
 
@@ -21,11 +21,39 @@ if (!token) {
 }
 
 const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-const url = 'https://graph.instagram.com/me/media?fields=' + fields + '&limit=12&access_token=' + encodeURIComponent(token);
-const res = await fetch(url);
-const data = await res.json();
-if (!res.ok || data.error) {
-  console.log('::error::Instagram API request failed: ' + ((data.error && data.error.message) || res.status));
+const FB = 'https://graph.facebook.com/v22.0';
+const getJson = async u => {
+  const r = await fetch(u);
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+  return j;
+};
+
+let data;
+try {
+  if (token.startsWith('IG')) {
+    // Instagram login token
+    data = await getJson('https://graph.instagram.com/me/media?fields=' + fields + '&limit=12&access_token=' + encodeURIComponent(token));
+  } else {
+    // Facebook login token (user or Page token): find the Instagram account linked to the Facebook Page
+    const auth = '&access_token=' + encodeURIComponent(token);
+    let igId = null;
+    const me = await getJson(FB + '/me?fields=id,name,instagram_business_account' + auth);
+    if (me.instagram_business_account) {
+      igId = me.instagram_business_account.id;
+      console.log('Using the Instagram account linked to the Page "' + me.name + '".');
+    } else {
+      const pages = await getJson(FB + '/me/accounts?fields=name,instagram_business_account&limit=50' + auth);
+      const page = (pages.data || []).find(pg => pg.instagram_business_account);
+      console.log('Pages this token can see: ' + ((pages.data || []).map(pg => pg.name).join(', ') || 'none'));
+      if (!page) throw new Error('none of these Facebook Pages has an Instagram professional account linked (or the token lacks the instagram_basic / pages_show_list permissions)');
+      igId = page.instagram_business_account.id;
+      console.log('Using the Instagram account linked to the Page "' + page.name + '".');
+    }
+    data = await getJson(FB + '/' + igId + '/media?fields=' + fields + '&limit=12' + auth);
+  }
+} catch (err) {
+  console.log('::error::Instagram API request failed: ' + err.message);
   process.exit(1);
 }
 

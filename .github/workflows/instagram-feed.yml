@@ -34,7 +34,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: node scripts/instagram-feed.mjs
 
-      # Instagram tokens last 60 days; renewing on each run keeps it alive.
+      # Instagram login tokens last 60 days; renewing on each run keeps them alive.
       # If Instagram hands back a new token string, it is saved back into the IG_TOKEN secret (needs the GH_PAT secret).
       - name: Renew the Instagram token
         env:
@@ -42,6 +42,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           IG_TOKEN=$(printf '%s' "$IG_TOKEN" | tr -d '[:space:]"'"'")
+          case "$IG_TOKEN" in
+            EAA*) echo "Facebook login token: nothing to renew here (a Page token from a long-lived user token does not expire)."; exit 0;;
+          esac
           RESPONSE=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${IG_TOKEN}")
           NEW_TOKEN=$(echo "$RESPONSE" | jq -r '.access_token // empty')
           if [ -z "$NEW_TOKEN" ]; then
