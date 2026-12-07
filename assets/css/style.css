@@ -390,3 +390,41 @@ html.dark .icon-tile.ink { background: #f2f2f2; color: #121212; }
 .demos-by-year .card { align-items: flex-start; text-align: left; min-width: 0; }
 .demos-by-year .card .btn-row { justify-content: flex-start; }
 @media (max-width: 600px) { .demos-by-year .grid { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 48px; } }
+
+/* ---------- About: logo design palette (native) ---------- */
+.blk-palette { padding: 0; margin: 0 calc(50% - 50vw); }
+.palette-inner { padding: 56px var(--gutter) 72px; }
+.palette-title { margin-bottom: 32px; }
+.palette { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.palette-logo { display: flex; justify-content: center; }
+.palette-logo-svg { width: min(100%, 260px); height: auto; }
+.swatches { list-style: none; margin: 0; padding: 0 0 0 var(--gutter); display: flex; flex-direction: column; }
+.swatch { display: flex; align-items: center; gap: clamp(24px, 4vw, 64px); }
+.chip { width: 64px; height: 100px; flex: 0 0 auto; }
+.swatch:first-child .chip { border-radius: 8px 8px 0 0; }
+.swatch:last-child .chip { border-radius: 0 0 8px 8px; }
+.swatch-text { display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.swatch-text strong { font-weight: 700; }
+.swatch-text code { font-family: var(--font); font-weight: 600; letter-spacing: 0.02em; user-select: all; }
+@media (max-width: 860px) {
+  .palette-inner { padding: 40px 4vw 56px; }
+  .palette { grid-template-columns: 1fr; gap: 32px; }
+  .palette-logo-svg { width: 180px; }
+  .swatches { padding-left: 0; }
+  .chip { height: 72px; width: 56px; }
+}
+
+/* ---------- About: inset, rounded photos (same style as the Makers' Hub FAQs page) ---------- */
+.split-media:not(.spacer):not(.empty) img {
+  inset: 20px clamp(20px, 3.5vw, 64px);
+  width: auto; height: auto;
+  width: calc(100% - 2 * clamp(20px, 3.5vw, 64px));
+  height: calc(100% - 40px);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+a.split-media:hover img { opacity: 0.85; }
+@media (max-width: 860px) {
+  .split-media:not(.spacer):not(.empty) img { inset: 16px 4vw 0; width: calc(100% - 8vw); height: calc(100% - 16px); }
+}
