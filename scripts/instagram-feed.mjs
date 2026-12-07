@@ -1,0 +1,68 @@
+// Fetches the 3 newest posts from the 404stud1o_ Instagram grid and saves them for the home page.
+// Runs in GitHub Actions (see .github/workflows/instagram-feed.yml); needs the IG_TOKEN repository secret.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = path.join(ROOT, 'assets', 'instagram');
+const FEED_FILE = path.join(OUT_DIR, 'feed.json');
+const COUNT = 3;
+const token = process.env.IG_TOKEN;
+
+if (!token) {
+  console.log('::error::IG_TOKEN secret is not set. Add it under Settings > Secrets and variables > Actions.');
+  process.exit(1);
+}
+
+const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+const url = 'https://graph.instagram.com/me/media?fields=' + fields + '&limit=12&access_token=' + encodeURIComponent(token);
+const res = await fetch(url);
+const data = await res.json();
+if (!res.ok || data.error) {
+  console.log('::error::Instagram API request failed: ' + ((data.error && data.error.message) || res.status));
+  process.exit(1);
+}
+
+const posts = (data.data || [])
+  .filter(p => p.permalink && (p.media_url || p.thumbnail_url))
+  .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+  .slice(0, COUNT);
+
+if (posts.length === 0) {
+  console.log('No posts returned; keeping the current feed.');
+  process.exit(0);
+}
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const previous = fs.existsSync(FEED_FILE) ? JSON.parse(fs.readFileSync(FEED_FILE, 'utf-8')) : { posts: [] };
+const signature = list => JSON.stringify(list.map(p => [p.id, p.caption || '', p.permalink]));
+
+const feed = [];
+for (const p of posts) {
+  const file = p.id + '.jpg';
+  const target = path.join(OUT_DIR, file);
+  if (!fs.existsSync(target)) {
+    const src = p.media_type === 'VIDEO' ? (p.thumbnail_url || p.media_url) : (p.media_url || p.thumbnail_url);
+    const img = await fetch(src);
+    if (!img.ok) {
+      console.log('::warning::Could not download the image for post ' + p.id);
+      continue;
+    }
+    fs.writeFileSync(target, Buffer.from(await img.arrayBuffer()));
+  }
+  feed.push({ id: p.id, permalink: p.permalink, caption: p.caption || '', type: p.media_type, timestamp: p.timestamp, image: '/assets/instagram/' + file });
+}
+
+// Remove images that are no longer in the feed
+const keep = new Set(feed.map(p => p.id + '.jpg').concat(['feed.json']));
+for (const name of fs.readdirSync(OUT_DIR)) {
+  if (!keep.has(name)) fs.rmSync(path.join(OUT_DIR, name));
+}
+
+if (signature(feed) === signature(previous.posts || [])) {
+  console.log('Feed unchanged.');
+} else {
+  fs.writeFileSync(FEED_FILE, JSON.stringify({ updated: new Date().toISOString(), posts: feed }, null, 2) + '\n');
+  console.log('Feed updated with ' + feed.length + ' posts: ' + feed.map(p => p.permalink).join(', '));
+}

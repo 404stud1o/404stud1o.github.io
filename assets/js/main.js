@@ -71,6 +71,78 @@
     }
   });
 
+  // ---------- Instagram feed: show the 3 newest posts saved by the daily GitHub Action ----------
+  var igSection = document.querySelector('[data-instagram-feed]');
+  if (igSection && window.fetch) {
+    fetch(igSection.getAttribute('data-instagram-feed'), { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.posts || !data.posts.length) return; // keep the cards already on the page
+        var grid = igSection.querySelector('.grid');
+        var sample = grid.querySelector('.rich');
+        var textSize = sample ? sample.style.fontSize : '14px';
+        grid.textContent = '';
+        data.posts.forEach(function (post) {
+          var lines = (post.caption || '').split(/\r?\n/);
+          var first = 0;
+          while (first < lines.length && !lines[first].trim()) first++;
+          var title = (lines[first] || '').trim();
+          var rest = lines.slice(first + 1);
+          while (rest.length && !rest[0].trim()) rest.shift();
+          var shown = [];
+          var chars = 0;
+          for (var i = 0; i < rest.length && shown.length < 5 && chars < 160; i++) {
+            shown.push(rest[i]);
+            chars += rest[i].length;
+          }
+          var truncated = shown.length < rest.length && rest.slice(shown.length).join('').trim() !== '';
+
+          var card = document.createElement('div');
+          card.className = 'card';
+          var fig = document.createElement('a');
+          fig.className = 'fig ar-1_1 size-medium';
+          fig.href = post.permalink;
+          fig.target = '_blank';
+          fig.rel = 'noopener';
+          var img = document.createElement('img');
+          img.src = post.image;
+          img.alt = title;
+          img.loading = 'lazy';
+          fig.appendChild(img);
+          var h = document.createElement('h3');
+          h.className = 'card-title';
+          h.style.fontSize = '18.72px';
+          h.textContent = title;
+          var text = document.createElement('div');
+          text.className = 'rich';
+          text.style.fontSize = textSize;
+          shown.forEach(function (line) {
+            var p = document.createElement('p');
+            if (line.trim()) p.textContent = line; else p.appendChild(document.createElement('br'));
+            text.appendChild(p);
+          });
+          if (truncated) {
+            var more = document.createElement('p');
+            var a = document.createElement('a');
+            a.href = post.permalink;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'read more……';
+            more.appendChild(a);
+            text.appendChild(more);
+          }
+          var slot = document.createElement('div');
+          slot.className = 'slot';
+          card.appendChild(fig);
+          card.appendChild(h);
+          card.appendChild(text);
+          card.appendChild(slot);
+          grid.appendChild(card);
+        });
+      })
+      .catch(function () {});
+  }
+
   // ---------- Contact form: format the enquiry and hand it to the visitor's email app ----------
   document.querySelectorAll('form.contact-form').forEach(function (form) {
     var status = form.querySelector('.form-status');

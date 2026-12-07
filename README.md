@@ -20,3 +20,15 @@ Rebuilt as a static GitHub Pages site from the original Square Online site (404s
 - Fonts: Outfit (Latin), Zev Hei TC (Chinese), Font Awesome icons.
 
 Found a problem? [Report or suggest an issue](https://github.com/404stud1o/404stud1o.github.io/issues).
+
+## Instagram feed (home page)
+
+The "instagram feed" section on the home page shows the 3 newest posts from @404stud1o_.
+A GitHub Action (`.github/workflows/instagram-feed.yml`) runs every day at 05:17 UTC (or by hand from the Actions tab).
+It fetches the posts with the Instagram API, saves them to `assets/instagram/`, and publishes the site if anything changed.
+Until the first successful run, the home page keeps showing the cards that were there before.
+
+Repository secrets it needs (Settings > Secrets and variables > Actions):
+
+- `IG_TOKEN`: a long-lived Instagram user access token for @404stud1o_ (Meta app > Instagram > API setup with Instagram business login > Generate token).
+- `GH_PAT`: a fine-grained GitHub token for this repository only, with "Secrets: Read and write". It lets the workflow save a renewed Instagram token. Without it, the token still renews if Instagram keeps the same token string.
