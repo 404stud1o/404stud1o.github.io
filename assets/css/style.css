@@ -384,3 +384,9 @@ html.dark .icon-tile.ink { background: #f2f2f2; color: #121212; }
   .lay-text-and-image-2-column .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; align-items: start; padding-bottom: 48px; }
   .lay-text-and-image-2-column .card > .btn-row { margin-top: 0; }
 }
+
+/* Demos by year: at most 3 per line, group centred, each item left aligned */
+.demos-by-year .grid { display: grid; grid-template-columns: repeat(3, minmax(160px, max-content)); justify-content: center; column-gap: clamp(48px, 8vw, 160px); row-gap: 40px; }
+.demos-by-year .card { align-items: flex-start; text-align: left; min-width: 0; }
+.demos-by-year .card .btn-row { justify-content: flex-start; }
+@media (max-width: 600px) { .demos-by-year .grid { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 48px; } }
