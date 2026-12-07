@@ -17,7 +17,6 @@ Rebuilt as a static GitHub Pages site from the original Square Online site (404s
 
 ## Notes
 
-- Old page addresses (`/year-of-2027/`, `/by-my-side-piano-version/`) redirect to their new ones.
 - Items link by their own codes, e.g. `/eng-acad-proj/#2026-2000T203` or `/mus-2026-demos/#HL015`.
 - The contact form formats the enquiry and opens the visitor's email app, addressed to hli.404stud1o@gmail.com.
 - Fonts: Outfit (Latin), Zev Hei TC (Chinese), Font Awesome icons.
