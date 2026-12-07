@@ -8,13 +8,16 @@ Rebuilt as a static GitHub Pages site from the original Square Online site (404s
 - `index.html` — home page
 - `<page>/index.html` — one folder per page, keeping the original Square URLs (e.g. `/eng-acad-proj/`)
 - `assets/css/style.css` — styles, including dark mode
-- `assets/js/main.js` — dark mode toggle, language selector (en-GB / zh-HK), mobile menu, contact form
+- `assets/js/main.js` — dark mode toggle, mobile menu, Instagram feed, audio players, contact form
+- `assets/audio/tracks.json` — track list for the audio players (built by a workflow, see below)
+- `scripts/` — the scripts the workflows run
 - `assets/images/` — page images
 - `assets/logo_v2_1x1_circled.png` — 404 Studio logo and favicon
 - `404.html`, `sitemap.xml`, `robots.txt`
 
 ## Notes
 
+- Old page addresses (`/year-of-2027/`, `/by-my-side-piano-version/`) redirect to their new ones.
 - Items link by their own codes, e.g. `/eng-acad-proj/#2026-2000T203` or `/mus-2026-demos/#HL015`.
 - The contact form formats the enquiry and opens the visitor's email app, addressed to hli.404stud1o@gmail.com.
 - Fonts: Outfit (Latin), Zev Hei TC (Chinese), Font Awesome icons.
@@ -32,3 +35,29 @@ Repository secrets it needs (Settings > Secrets and variables > Actions):
 
 - `IG_TOKEN`: a long-lived Instagram user access token for @404stud1o_ (Meta app > Instagram > API setup with Instagram business login > Generate token).
 - `GH_PAT`: a fine-grained GitHub token for this repository only, with "Secrets: Read and write". It lets the workflow save a renewed Instagram token. Without it, the token still renews if Instagram keeps the same token string.
+
+## Audio players (demo pages)
+
+Each track button from the old site is now a built-in player: play button, waveform you can click or drag to seek,
+time and duration, and a caption with the file format, bit depth, sample rate and bitrate.
+The audio files themselves are not in the repository. They are lossless masters attached to the `audio` release
+(Releases > Audio masters), and the players stream them from there.
+
+To add or replace a track:
+
+1. Open the `audio` release on GitHub and click Edit.
+2. Drag in the file, named after its track id, e.g. `hl016.flac` and `hl016-instr.flac`. Uploading a file with an
+   existing name replaces that track. Any format ffmpeg can read works (FLAC, WAV, AIFF, ALAC, MP3 and so on);
+   a format browsers can't play gets a lossless `.stream.flac` copy for playback automatically.
+3. Click Update release.
+
+The "Update audio tracks" workflow (`.github/workflows/audio-tracks.yml`) then reads every new or changed file with
+ffprobe, draws its waveform, updates `assets/audio/tracks.json` and publishes the site. If it doesn't start by itself,
+run it from the Actions tab. Unchanged files are skipped, and deleting a file from the release removes its player data.
+
+Track ids in use: `hl001` to `hl015`, with `-accom` (piano accompaniment) or `-instr` (instrumental) for the second
+track of an item. A new id also needs a player slot on its page, inside the item's `<div class="tracks">`:
+
+```html
+<div class="track" data-track="hl016" data-label="listen now"></div>
+```

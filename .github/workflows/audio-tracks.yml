@@ -1,0 +1,60 @@
+name: Update audio tracks
+
+# Add or replace a track: edit the "audio" release on GitHub, drag in the file named after its track id
+# (e.g. hl016.flac, hl016-instr.wav), then save the release. This job reads the new files and updates the site.
+on:
+  workflow_dispatch:
+  release:
+    types: [published, edited]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: audio-tracks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'audio'
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses SHA-256 object format, which actions/checkout can't fetch, so clone with plain git
+      - name: Check out the repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
+      - name: Make sure the audio release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view audio --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create audio --repo "$GITHUB_REPOSITORY" --title "Audio masters" --latest=false \
+              --notes "Lossless masters streamed by the audio players on https://404stud1o.github.io. Name each file after its track id (e.g. hl001.flac, hl001-accom.flac). Any format ffmpeg reads works; formats browsers can't play get a lossless .stream.flac copy automatically."
+          fi
+
+      - name: Read the tracks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/audio-tracks.py --release audio
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/audio/tracks.json
+          if git diff --cached --quiet; then
+            echo "No track changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update audio tracks"
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null || echo "Pages will rebuild from the push."
