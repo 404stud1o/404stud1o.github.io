@@ -377,3 +377,10 @@ html.dark .icon-tile.ink { background: #f2f2f2; color: #121212; }
 .lay-text-and-image-2-column-title-top .grid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(40px, 6vw, 120px); row-gap: 40px; }
 .lay-text-and-image-2-column-title-top .card { align-items: center; text-align: center; min-width: 200px; }
 .lay-text-and-image-2-column-title-top .btn-row { justify-content: center; }
+
+/* ---------- Card groups: titles, descriptions and buttons line up across each row ---------- */
+@supports (grid-template-rows: subgrid) {
+  .lay-text-and-image-2-column .grid { row-gap: 0; }
+  .lay-text-and-image-2-column .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; align-items: start; padding-bottom: 48px; }
+  .lay-text-and-image-2-column .card > .btn-row { margin-top: 0; }
+}
