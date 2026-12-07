@@ -370,3 +370,10 @@ html.dark .icon-tile.ink { background: #f2f2f2; color: #121212; }
 @media (max-width: 600px) { .contact-socials .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .contact-socials .grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: clamp(32px, 5vw, 72px); row-gap: 24px; }
 .contact-socials .card { width: auto; }
+
+/* ---------- Centred button lists (Music, Demos by year, Engineering) ---------- */
+.lay-text-and-image-2-column-title-top { text-align: center; }
+.lay-text-and-image-2-column-title-top .section-title { text-align: center; }
+.lay-text-and-image-2-column-title-top .grid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(40px, 6vw, 120px); row-gap: 40px; }
+.lay-text-and-image-2-column-title-top .card { align-items: center; text-align: center; min-width: 200px; }
+.lay-text-and-image-2-column-title-top .btn-row { justify-content: center; }
