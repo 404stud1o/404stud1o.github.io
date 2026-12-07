@@ -369,3 +369,11 @@ html.dark .social[style*="#000000"], html.dark .social[style*="#1b1b1b"] { backg
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Contact page social tiles ---------- */
+.icon-tile {
+  width: 80px; height: 80px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--tile); color: #ffffff; font-size: 38px; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.icon-tile:hover { transform: translateY(-3px); opacity: 0.9; }
+html.dark .icon-tile.ink { background: #f2f2f2; color: #121212; }

@@ -54,6 +54,7 @@
     'Year of 2024': '2024 年',
     'Year of 2025': '2025 年',
     'Year of 2026': '2026 年',
+    'Year of 2027': '2027 年',
     'Report or Suggest an Issue': '回報或建議問題',
     'Skip to content': '跳至內容',
     '© 2026, 404 Studio. All Rights Reserved.': '© 2026, 404 Studio。版權所有。',
