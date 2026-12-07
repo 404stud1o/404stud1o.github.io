@@ -428,3 +428,6 @@ a.split-media:hover img { opacity: 0.85; }
 @media (max-width: 860px) {
   .split-media:not(.spacer):not(.empty) img { inset: 16px 4vw 0; width: calc(100% - 8vw); height: calc(100% - 16px); }
 }
+
+/* Supervisor links: no underline */
+.rich a.supervisor { text-decoration: none; }
