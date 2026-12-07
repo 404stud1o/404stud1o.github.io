@@ -38,17 +38,23 @@ try {
     // Facebook login token (user or Page token): find the Instagram account linked to the Facebook Page
     const auth = '&access_token=' + encodeURIComponent(token);
     let igId = null;
-    const me = await getJson(FB + '/me?fields=id,name,instagram_business_account' + auth);
-    if (me.instagram_business_account) {
-      igId = me.instagram_business_account.id;
-      console.log('Using the Instagram account linked to the Page "' + me.name + '".');
-    } else {
-      const pages = await getJson(FB + '/me/accounts?fields=name,instagram_business_account&limit=50' + auth);
-      const page = (pages.data || []).find(pg => pg.instagram_business_account);
+    let pages = null;
+    try {
+      pages = await getJson(FB + '/me/accounts?fields=name,instagram_business_account&limit=50' + auth);
+    } catch (e) {
+      pages = null; // a Page token: /me is the Page itself
+    }
+    if (pages) {
       console.log('Pages this token can see: ' + ((pages.data || []).map(pg => pg.name).join(', ') || 'none'));
+      const page = (pages.data || []).find(pg => pg.instagram_business_account);
       if (!page) throw new Error('none of these Facebook Pages has an Instagram professional account linked (or the token lacks the instagram_basic / pages_show_list permissions)');
       igId = page.instagram_business_account.id;
       console.log('Using the Instagram account linked to the Page "' + page.name + '".');
+    } else {
+      const me = await getJson(FB + '/me?fields=name,instagram_business_account' + auth);
+      if (!me.instagram_business_account) throw new Error('the Page "' + me.name + '" has no Instagram professional account linked');
+      igId = me.instagram_business_account.id;
+      console.log('Using the Instagram account linked to the Page "' + me.name + '".');
     }
     data = await getJson(FB + '/' + igId + '/media?fields=' + fields + '&limit=12' + auth);
   }
