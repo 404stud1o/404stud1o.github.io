@@ -57,6 +57,16 @@ try {
       console.log('Using the Instagram account linked to the Page "' + me.name + '".');
     }
     data = await getJson(FB + '/' + igId + '/media?fields=' + fields + '&limit=12' + auth);
+    // Collab posts owned by another account also show on Henry's grid; merge them in
+    try {
+      const collab = await getJson(FB + '/' + igId + '/collaborative_media?fields=' + fields + '&limit=12' + auth);
+      const items = (collab.data || []).filter(c => c.permalink);
+      console.log('Collab posts found: ' + items.length);
+      const seen = new Set((data.data || []).map(m => m.id));
+      data.data = (data.data || []).concat(items.filter(c => !seen.has(c.id)));
+    } catch (e) {
+      console.log('::warning::Could not read collab posts: ' + e.message);
+    }
   }
 } catch (err) {
   console.log('::error::Instagram API request failed: ' + err.message);
