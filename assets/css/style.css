@@ -14,7 +14,7 @@
   --radius-card: 8px;
   --wrap: min(92vw, 1680px);
   --gutter: clamp(24px, 4vw, 96px);
-  --font: "Outfit", "ZevHeiTC-N Web", "Noto Sans HK", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Outfit", "ZevHeiTC-N Web", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 
@@ -45,8 +45,6 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-
-html:lang(zh-HK) body { --font: "Outfit", "ZevHeiTC-N Web", "Noto Sans HK", system-ui, sans-serif; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font);
@@ -130,17 +128,6 @@ img { max-width: 100%; display: block; }
 }
 
 .header-tools { justify-self: end; display: flex; align-items: center; gap: 10px; }
-
-.lang-select {
-  display: inline-flex; border: 1px solid var(--border); border-radius: 100px; overflow: hidden;
-}
-
-.lang-btn {
-  font: inherit; font-size: 13px; background: transparent; color: var(--fg);
-  border: 0; padding: 7px 12px; cursor: pointer;
-}
-
-.lang-btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 
 .theme-toggle, .nav-burger {
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
@@ -362,7 +349,6 @@ html.dark .social[style*="#000000"], html.dark .social[style*="#1b1b1b"] { backg
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-right { justify-content: flex-start; }
   .btn-row .btn { flex: 1 1 auto; }
-  .lang-btn { padding: 7px 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
