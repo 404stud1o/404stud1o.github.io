@@ -368,3 +368,5 @@ html.dark .icon-tile.ink { background: #f2f2f2; color: #121212; }
 .contact-socials .icon-tile { width: 56px; height: 56px; font-size: 26px; flex: 0 0 auto; }
 .contact-socials .card .rich { width: auto; font-size: 16px !important; }
 @media (max-width: 600px) { .contact-socials .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.contact-socials .grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: clamp(32px, 5vw, 72px); row-gap: 24px; }
+.contact-socials .card { width: auto; }
