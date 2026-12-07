@@ -8,7 +8,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'assets', 'instagram');
 const FEED_FILE = path.join(OUT_DIR, 'feed.json');
 const COUNT = 3;
-const token = process.env.IG_TOKEN;
+// tolerate stray spaces, line breaks or quotes from pasting the secret
+const token = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+if (token) {
+  const kind = token.startsWith('IG') ? 'Instagram user token' : token.startsWith('EAA') ? 'Facebook token (wrong type: generate it under API setup with Instagram login)' : 'unrecognised token type';
+  console.log('Token check: starts with ' + token.slice(0, 4) + '..., ' + token.length + ' characters, ' + kind + '.');
+}
 
 if (!token) {
   console.log('::error::IG_TOKEN secret is not set. Add it under Settings > Secrets and variables > Actions.');
