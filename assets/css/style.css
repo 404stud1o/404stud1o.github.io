@@ -431,3 +431,10 @@ a.split-media:hover img { opacity: 0.85; }
 
 /* Supervisor links: no underline */
 .rich a.supervisor { text-decoration: none; }
+
+/* A grid followed by its own button (e.g. instagram feed + "view full instagram feed"): no extra gap */
+.blk-grid:has(+ .blk-buttons) { padding-bottom: 0; }
+.blk-grid:has(+ .blk-buttons) .grid { row-gap: 48px; }
+.blk-grid:has(+ .blk-buttons) .card { padding-bottom: 0; }
+.blk-grid:has(+ .blk-buttons) .card > .slot:last-child { display: none; }
+.blk-grid + .blk-buttons { padding-top: 28px; }
