@@ -295,7 +295,6 @@ a.fig:hover img { opacity: 0.8; }
   gap: 20px; padding: 32px 0 40px;
 }
 .footer-left { display: flex; align-items: center; gap: 14px; }
-.footer-logo img { width: 40px; height: 40px; border-radius: 50%; }
 .copyright { font-size: 14px; }
 .footer-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
 .socials { display: flex; gap: 8px; }
@@ -492,4 +491,24 @@ html.dark { --wave-base: #4d4d4d; }
   .demo-grid { row-gap: 0; padding-bottom: 36px; }
   .demo-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 20px; padding-bottom: 60px; }
   .demo-card .demo-top { align-self: center; }
+}
+
+/* ---------- Footer brand link (logo and copyright together) ---------- */
+.footer-brand { display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.footer-brand img { width: 40px; height: 40px; border-radius: 50%; }
+.footer-brand:hover .copyright, .footer-brand:focus-visible .copyright { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Contact page: tile and name as one link ---------- */
+.contact-socials a.social-link { color: inherit; text-decoration: none; }
+.contact-socials a.social-link .rich p { margin: 0; }
+.contact-socials a.social-link:hover .icon-tile, .contact-socials a.social-link:focus-visible .icon-tile { transform: translateY(-3px); opacity: 0.9; }
+.contact-socials a.social-link:hover .rich, .contact-socials a.social-link:focus-visible .rich { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Two YouTube embeds per line ---------- */
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+.video-grid > .video { scroll-margin-top: 110px; }
+.video-grid > .video:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gutter) / 2); }
+@media (max-width: 700px) {
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+  .video-grid > .video:last-child:nth-child(odd) { width: 100%; }
 }
