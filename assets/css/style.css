@@ -530,3 +530,6 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
 
 /* Home page "view all" / instagram buttons: right-aligned with the right edge of the third card */
 .blk-grid + .blk-buttons .btn-row { justify-content: flex-end; }
+
+/* Material Symbols "keyboard_double_arrow_right" after the home page section buttons */
+.btn .btn-icon { width: 18px; height: 18px; flex: none; fill: currentColor; margin: 0 -6px 0 -4px; }
