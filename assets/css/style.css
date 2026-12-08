@@ -527,3 +527,6 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
 @supports (grid-template-rows: subgrid) {
   [data-instagram-feed] .card { grid-row: span 3; }
 }
+
+/* Home page "view all" / instagram buttons: right-aligned with the right edge of the third card */
+.blk-grid + .blk-buttons .btn-row { justify-content: flex-end; }
