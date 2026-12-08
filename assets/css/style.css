@@ -512,3 +512,9 @@ html.dark { --wave-base: #4d4d4d; }
   .video-grid { grid-template-columns: minmax(0, 1fr); }
   .video-grid > .video:last-child:nth-child(odd) { width: 100%; }
 }
+
+/* ---------- Home page Instagram feed: each post is one link ---------- */
+a.ig-card { color: inherit; }
+a.ig-card, a.ig-card:hover, a.ig-card:focus, a.ig-card * { text-decoration: none !important; }
+a.ig-card img { transition: opacity 0.15s ease; }
+a.ig-card:hover img, a.ig-card:focus-visible img { opacity: 0.85; }

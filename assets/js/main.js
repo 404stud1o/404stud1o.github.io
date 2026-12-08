@@ -97,13 +97,14 @@
           }
           var truncated = shown.length < rest.length && rest.slice(shown.length).join('').trim() !== '';
 
-          var card = document.createElement('div');
-          card.className = 'card';
-          var fig = document.createElement('a');
+          // the whole post (picture, title and caption) is one link to Instagram
+          var card = document.createElement('a');
+          card.className = 'card ig-card';
+          card.href = post.permalink;
+          card.target = '_blank';
+          card.rel = 'noopener';
+          var fig = document.createElement('div');
           fig.className = 'fig ar-1_1 size-medium';
-          fig.href = post.permalink;
-          fig.target = '_blank';
-          fig.rel = 'noopener';
           var img = document.createElement('img');
           img.src = post.image;
           img.alt = title;
@@ -123,12 +124,8 @@
           });
           if (truncated) {
             var more = document.createElement('p');
-            var a = document.createElement('a');
-            a.href = post.permalink;
-            a.target = '_blank';
-            a.rel = 'noopener';
-            a.textContent = 'read more……';
-            more.appendChild(a);
+            more.className = 'ig-more';
+            more.textContent = 'read more……';
             text.appendChild(more);
           }
           var slot = document.createElement('div');
