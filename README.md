@@ -91,3 +91,16 @@ need no changes to it, and:
 
 To start a new year, copy `mus-2027-demos/` to `mus-2028-demos/` (changing the year in its title), add the demo
 cards, and push; the year button, sitemap and home page follow.
+
+## Installing as an app (Android and iOS)
+
+The site installs as a standalone app: on Android, Chrome offers "Install app"; on iPhone and iPad, Safari's
+Share > Add to Home Screen. It then opens full screen with the 404 Studio icon instead of as a browser bookmark.
+
+- `manifest.webmanifest` sets the app's name, icons (`assets/pwa/`), colours and the shortcuts shown on a long press
+  of the icon (Music, Engineering, About, Contact).
+- `sw.js` (service worker) keeps pages you've opened available offline and shows `/offline/` for ones you haven't.
+  Pages and data always come from the network first when there is a connection, so updates show straight away.
+  It only handles this site's own pages: other projects on 404stud1o.github.io (QR_Generator, AmbientClean, ...) pass
+  straight through. Audio is never cached.
+- The title / status bar colour follows the site's light or dark setting.

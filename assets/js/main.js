@@ -17,7 +17,14 @@
   // ---------- Dark mode ----------
   var themeBtn = document.querySelector('.theme-toggle');
 
+  // the app's title / status bar follows the site's own light or dark setting
+  function paintThemeColour() {
+    var colour = root.classList.contains('dark') ? '#1c1c1c' : '#f5f5f5';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', colour); });
+  }
+
   function paintThemeIcon() {
+    paintThemeColour();
     if (!themeBtn) return;
     var dark = root.classList.contains('dark');
     themeBtn.innerHTML = dark ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>' : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
@@ -33,6 +40,13 @@
     });
   }
   paintThemeIcon();
+
+  // ---------- Installable app: service worker for offline pages ----------
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    });
+  }
 
   // ---------- Form messages ----------
   var MESSAGES = {
