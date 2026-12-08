@@ -71,6 +71,11 @@
     }
   });
 
+  // ---------- Images: block the save menu (right-click / long-press) and dragging ----------
+  var onImage = function (e) { return e.target && e.target.closest && e.target.closest('img, .fig, picture, svg image'); };
+  document.addEventListener('contextmenu', function (e) { if (onImage(e)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (onImage(e)) e.preventDefault(); });
+
   // ---------- Instagram feed: show the 3 newest posts saved by the daily GitHub Action ----------
   var igSection = document.querySelector('[data-instagram-feed]');
   if (igSection && window.fetch) {

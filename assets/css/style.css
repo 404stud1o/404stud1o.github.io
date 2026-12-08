@@ -518,3 +518,6 @@ a.ig-card { color: inherit; }
 a.ig-card, a.ig-card:hover, a.ig-card:focus, a.ig-card * { text-decoration: none !important; }
 a.ig-card img { transition: opacity 0.15s ease; }
 a.ig-card:hover img, a.ig-card:focus-visible img { opacity: 0.85; }
+
+/* ---------- Images: no dragging, long-press menu or selection ---------- */
+img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
