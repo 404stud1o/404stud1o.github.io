@@ -61,15 +61,33 @@ track of an item. A new id also needs a player slot on its page, inside the item
 <div class="track" data-track="hl016" data-label="listen now"></div>
 ```
 
-## Engineering projects (sorted automatically)
+## Sorted lists (projects and demos)
 
-Every project code starts with the year and month, e.g. `#202612-VB03AMCL`. Whenever `eng-acad-proj/index.html`
-or `eng-pers-proj/index.html` changes on `main`, the "Sort engineering projects" workflow
-(`.github/workflows/sort-projects.yml`) runs `scripts/sort-projects.py`, which:
+The "Sort projects and demos" workflow (`.github/workflows/sort-lists.yml`) runs two scripts whenever a project or
+demos page changes on `main`. Both change nothing when everything is already in order, and you can run them yourself:
+`python3 scripts/sort-projects.py` and `python3 scripts/sort-demos.py`.
 
-- sorts the projects on both pages from newest to oldest (projects from the same month keep their current order,
-  and a group shown close together moves as one group);
+### Engineering projects: `scripts/sort-projects.py`
+
+Every project code starts with the year and month, e.g. `#202612-VB03AMCL`. The script:
+
+- sorts the projects on `/eng-acad-proj/` and `/eng-pers-proj/` from newest to oldest (projects from the same month
+  keep their current order, and a group shown close together moves as one group);
 - fills the home page "project highlights" with the three newest projects across both pages.
 
-So to add a project, put its `row-item` anywhere on the right page with a code in that format and push; the order
-and the home page sort themselves out. You can also run the script yourself: `python3 scripts/sort-projects.py`.
+To add a project, put its `row-item` anywhere on the right page with a code in that format and push.
+
+### Music demos: `scripts/sort-demos.py`
+
+Every demo card has a `completion: YYYY-MM-DD` line. The script picks up every `mus-YYYY-demos` folder, so future years
+need no changes to it, and:
+
+- keeps the demos on each year page in completion order, oldest first;
+- fills the home page "latest music compositions & arrangements" with the three most recently completed demos
+  across all years;
+- keeps the "demos by year" buttons on `/mus-demos/` matching the year pages that exist, adding a button for a new
+  year and removing one whose page is gone;
+- adds any new year page to `sitemap.xml`.
+
+To start a new year, copy `mus-2027-demos/` to `mus-2028-demos/` (changing the year in its title), add the demo
+cards, and push; the year button, sitemap and home page follow.
