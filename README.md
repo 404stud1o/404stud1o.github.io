@@ -60,3 +60,16 @@ track of an item. A new id also needs a player slot on its page, inside the item
 ```html
 <div class="track" data-track="hl016" data-label="listen now"></div>
 ```
+
+## Engineering projects (sorted automatically)
+
+Every project code starts with the year and month, e.g. `#202612-VB03AMCL`. Whenever `eng-acad-proj/index.html`
+or `eng-pers-proj/index.html` changes on `main`, the "Sort engineering projects" workflow
+(`.github/workflows/sort-projects.yml`) runs `scripts/sort-projects.py`, which:
+
+- sorts the projects on both pages from newest to oldest (projects from the same month keep their current order,
+  and a group shown close together moves as one group);
+- fills the home page "project highlights" with the three newest projects across both pages.
+
+So to add a project, put its `row-item` anywhere on the right page with a code in that format and push; the order
+and the home page sort themselves out. You can also run the script yourself: `python3 scripts/sort-projects.py`.

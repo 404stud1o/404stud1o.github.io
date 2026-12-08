@@ -1,0 +1,49 @@
+name: Sort engineering projects
+
+# Keeps /eng-acad-proj/ and /eng-pers-proj/ in newest-to-oldest order (by the YYYYMM at the start of each
+# project code) and the home page "project highlights" showing the three newest projects.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'eng-acad-proj/index.html'
+      - 'eng-pers-proj/index.html'
+      - 'scripts/sort-projects.py'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sort-projects
+  cancel-in-progress: false
+
+jobs:
+  sort:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses SHA-256 object format, which actions/checkout can't fetch, so clone with plain git
+      - name: Check out the repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Sort the projects and update the highlights
+        run: python3 scripts/sort-projects.py
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add eng-acad-proj/index.html eng-pers-proj/index.html index.html
+          if git diff --cached --quiet; then
+            echo "Already in order."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sort engineering projects and update highlights"
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null || echo "Pages will rebuild from the push."
