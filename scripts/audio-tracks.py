@@ -18,6 +18,8 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACKS_FILE = os.path.join(ROOT, 'assets', 'audio', 'tracks.json')
+# Titles for tracks not uploaded yet (track id -> title); used when a new file first appears in the release
+TITLES_FILE = os.path.join(ROOT, 'assets', 'audio', 'titles.json')
 PEAK_BARS = 140
 AUDIO_EXT = {'.flac', '.wav', '.aif', '.aiff', '.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.wma', '.ape', '.wv', '.alac', '.caf', '.mka', '.webm', '.ac3', '.dsf', '.dff', '.tta', '.mp2'}
 # codecs every current browser plays in <audio>
@@ -105,10 +107,16 @@ def save(data):
         f.write('\n')
 
 
+def planned_titles():
+    if os.path.exists(TITLES_FILE):
+        return json.load(open(TITLES_FILE, encoding='utf-8'))
+    return {}
+
+
 def entry(track_id, path, src, old):
     meta = probe(path)
     rec = {
-        'title': (old or {}).get('title') or meta['tag_title'] or track_id,
+        'title': (old or {}).get('title') or planned_titles().get(track_id) or meta['tag_title'] or track_id,
         'src': src,
         'format': meta['format'],
         'bits': meta['bits'],
