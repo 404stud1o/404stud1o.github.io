@@ -35,7 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view audio --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release create audio --repo "$GITHUB_REPOSITORY" --title "Audio masters" --latest=false \
+            gh release create audio --repo "$GITHUB_REPOSITORY" --title "Audio Masters" --latest=false \
               --notes "Lossless masters streamed by the audio players on https://404stud1o.github.io. Name each file after its track id (e.g. hl001.flac, hl001-accom.flac). Any format ffmpeg reads works; formats browsers can't play get a lossless .stream.flac copy automatically."
           fi
 

@@ -40,7 +40,7 @@ Repository secrets it needs (Settings > Secrets and variables > Actions):
 Each track button from the old site is now a built-in player: play button, waveform you can click or drag to seek,
 time and duration, and a caption with the file format, bit depth, sample rate and bitrate.
 The audio files themselves are not in the repository. They are lossless masters attached to the `audio` release
-(Releases > Audio masters), and the players stream them from there.
+(Releases > Audio Masters), and the players stream them from there.
 
 To add or replace a track:
 
