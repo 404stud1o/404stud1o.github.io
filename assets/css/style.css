@@ -304,7 +304,7 @@ a.fig:hover img { opacity: 0.8; }
 }
 .social:hover { transform: translateY(-2px); }
 html.dark .social[style*="#000000"], html.dark .social[style*="#1b1b1b"] { background: #f2f2f2; color: #121212; }
-.issue-btn { --btn: var(--fg); font-size: 13px; min-height: 36px; padding: 8px 16px; }
+
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
