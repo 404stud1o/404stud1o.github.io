@@ -27,7 +27,6 @@
     paintThemeColour();
     if (!themeBtn) return;
     var dark = root.classList.contains('dark');
-    themeBtn.innerHTML = dark ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>' : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
     themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
   }
 

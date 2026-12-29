@@ -536,3 +536,10 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
 
 /* Social icons (Font Awesome, as SVG) cover their whole circle, so both are rounded to the same screen pixels */
 .fa-svg { display: block; flex: none; width: 100%; height: 100%; fill: currentColor; }
+
+/* Theme toggle: Material Symbols (Rounded, filled) dark_mode and light_mode, inlined as SVG. Both are in the page and the
+   current theme shows one, so there is no flash of the wrong icon. They cover the button, which keeps them centred */
+.theme-toggle { position: relative; }
+.theme-icon { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
+.theme-icon.to-light, html.dark .theme-icon.to-dark { display: none; }
+html.dark .theme-icon.to-light { display: block; }
