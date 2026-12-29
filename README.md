@@ -79,7 +79,7 @@ To add a project, put its `row-item` anywhere on the right page with a code in t
 
 ### Music demos: `scripts/sort-demos.py`
 
-Every demo card has a `completion: YYYY-MM-DD` line. The script picks up every `mus-YYYY-demos` folder, so future years
+Every demo card has a `completion: YYYY-MM-DD` line, or `(in progress)` while it is still being written (those sort after the finished ones and stay off the home page until they get a date). The script picks up every `mus-YYYY-demos` folder, so future years
 need no changes to it, and:
 
 - keeps the demos on each year page in completion order, oldest first;

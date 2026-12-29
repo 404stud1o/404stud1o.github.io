@@ -3,10 +3,12 @@
 
 The demos live on one page per year: /mus-2022-demos/, /mus-2023-demos/, ... Any folder named
 mus-YYYY-demos is picked up, so a new year (e.g. mus-2028-demos) needs no change to this script.
-Each demo card has a line "completion: YYYY-MM-DD". This script:
-  1. keeps the demos on each year page in completion order, oldest first (the way the pages are laid out);
+Each demo card has a line "completion: YYYY-MM-DD", or "(in progress)" while it is still being written.
+This script:
+  1. keeps the demos on each year page in completion order, oldest first (the way the pages are laid out),
+     with demos in progress after the finished ones;
   2. fills the home page "latest music compositions & arrangements" with the three most recently completed
-     demos across all years;
+     demos across all years (demos in progress aren't listed there until they have a completion date);
   3. makes the "demos by year" list on /mus-demos/ show one button per year page, in year order, adding a
      button when a new year page appears and removing one whose page is gone;
   4. adds any year page missing from sitemap.xml.
@@ -31,6 +33,8 @@ LATEST = 3
 PAGE_RE = re.compile(r'^mus-(\d{4})-demos$')
 CARD_RE = re.compile(r'<article class="demo-card" id="([^"]+)">.*?</article>', re.S)
 DATE_RE = re.compile(r'completion:\s*(\d{4})-(\d{2})-(\d{2})')
+IN_PROGRESS = '(in progress)'
+LATER = (9999, 12, 31)  # sort key for demos in progress: after every finished one
 
 
 def read(path):
@@ -55,10 +59,13 @@ def year_pages():
 
 
 def completion(card, code, route):
+    """(year, month, day), or None for a demo still in progress."""
     m = DATE_RE.search(card)
-    if not m:
-        sys.exit('Demo %s on /%s/ has no "completion: YYYY-MM-DD" line.' % (code, route))
-    return tuple(int(x) for x in m.groups())
+    if m:
+        return tuple(int(x) for x in m.groups())
+    if IN_PROGRESS in card:
+        return None
+    sys.exit('Demo %s on /%s/ has no "completion: YYYY-MM-DD" or "(in progress)" line.' % (code, route))
 
 
 def sort_year_page(route):
@@ -67,7 +74,7 @@ def sort_year_page(route):
     found = list(CARD_RE.finditer(doc))
     demos = [(completion(m.group(0), m.group(1), route), n, m.group(1), m.group(0)) for n, m in enumerate(found)]
     if len(found) > 1:
-        ordered = sorted(demos, key=lambda d: (d[0], d[1]))  # same day keeps its order
+        ordered = sorted(demos, key=lambda d: (d[0] or LATER, d[1]))  # same day keeps its order
         new_doc = doc
         for m, d in zip(reversed(found), reversed(ordered)):
             new_doc = new_doc[:m.start()] + d[3] + new_doc[m.end():]
@@ -108,7 +115,7 @@ def update_home(demos):
         print('No latest music section on the home page.')
         return
     # newest completion first; demos completed on the same day keep page order
-    newest = sorted(demos, key=lambda d: d[0], reverse=True)[:LATEST]
+    newest = sorted((d for d in demos if d[0]), key=lambda d: d[0], reverse=True)[:LATEST]
     new_doc = replace_grid(doc, start, ''.join(latest_card(route, code, card) for _, route, code, card in newest))
     if new_doc != doc:
         write(HOME, new_doc)
